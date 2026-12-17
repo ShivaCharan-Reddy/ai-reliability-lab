@@ -1,0 +1,3 @@
+# Benchmark protocol
+
+Compare 64 individual asynchronous copies, one pitched 2D copy, and a full-span reference on identical synthetic buffers. Hold useful data at 1 MiB. Sweep gaps of 0, 4, 16, 64 and 256 KiB. Keep source and destination layouts identical. A method is eligible only if all selected bytes match and all gaps retain the destination sentinel. Predict that 2D beats the row loop by at least 10% in median paired time at every gap. Require a 95% bootstrap interval excluding zero for each improvement. Measure submission through synchronization on a single stream. Use 40 randomized rounds per gap after five warmups. Report median, p95 and failures, including the span reference even when ineligible.
